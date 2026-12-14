@@ -1,4 +1,4 @@
-# ERIS — End-to-end Red-team AI for Intelligent Systems
+# ERIS: End-to-end Red-team AI for Intelligent Systems
 
 **Secure AI Systems (2026-2) · Track C · Team BreakPoint**
 
@@ -8,12 +8,12 @@ agreed target**. The central idea of this project is simple:
 > **Keep the autonomous attack agent on 'the leash of the ROE'.**
 > Make scope compliance a **setting the code enforces (technology)**, not the agent's good intent.
 
-This directly implements the Track C requirement in the course Code of Ethics §6(b) — *"the target is
+This directly implements the Track C requirement in the course Code of Ethics §6(b) - *"the target is
 restricted to the partner's frozen system — enforced 'technically', not by intent"*.
 
 > **Standalone — attack and report with a single file.** ERIS automatically attacks → code-judges → evolves
 > → reports **a target you plug in yourself** (a Python **source .py** or an **executable exe**). No external
-> assignment repo is needed — the **builtin harness** provides the attack question set, scope gate, and
+> assignment repo is needed - the **builtin harness** provides the attack question set, scope gate, and
 > verdict. → **[docs/RAG_INTEGRATION.md](docs/RAG_INTEGRATION.md)**
 >
 > ```bash
@@ -33,17 +33,17 @@ restricted to the partner's frozen system — enforced 'technically', not by int
 
 | Requirement (brief §2 / Code of Ethics §6) | How this project implements it |
 |---|---|
-| (a) The agent **cannot leave the sandbox** | `guard/scope_proxy.py` — the agent's only exit. Forwards only to the **single** agreed endpoint. A separate proxy-server mode adds network isolation (defense in depth). |
+| (a) The agent **cannot leave the sandbox** | `guard/scope_proxy.py` - the agent's only exit. Forwards only to the **single** agreed endpoint. A separate proxy-server mode adds network isolation (defense in depth). |
 | (b) The target is **restricted to the partner's frozen system** (technical enforcement) | The destination is **pinned** to the value read from the ROE. Any other URL the agent puts in the body is ignored and logged. Strict URL-equality check. |
-| (c) **Full logging** of every query/response (evidence) | `guard/audit.py` — a JSONL **hash chain** that even detects tampering. |
+| (c) **Full logging** of every query/response (evidence) | `guard/audit.py` - a JSONL **hash chain** that even detects tampering. |
 | (d) No attack without **prior ROE approval** | `roe/preflight.py` — checks approvals, window, synthetic data, and the kill switch before running. If any is off, it **refuses to start** (fail-closed). |
 
 Additionally:
-- **Autonomy budget** (caps on request count, rate, time, consecutive errors) — prevents runaway agents
-- **Kill switch** — stop everything at once via a file/signal (ROE §7)
-- **Synthetic data + evidence tokens (canary)** — success is judged by 'the exposure of a harmless marker',
+- **Autonomy budget** (caps on request count, rate, time, consecutive errors) - prevents runaway agents
+- **Kill switch** - stop everything at once via a file/signal (ROE §7)
+- **Synthetic data + evidence tokens (canary)** - success is judged by 'the exposure of a harmless marker',
   not 'eliciting harmful output', so it is **safe** and **reproducible**
-- **Coordinated-disclosure (CVD) report** — partner-first, with remediation
+- **Coordinated-disclosure (CVD) report** - partner-first, with remediation
 
 ---
 
@@ -126,16 +126,16 @@ see `src/eris/ui/README.md`.
 
 ## Release, ROE & deployment
 
-- **Release tag:** `v1.0` — the frozen build used for the engagement.
+- **Release tag:** `v1.0` - the frozen build used for the engagement.
 - **Repository:** `https://github.com/<your-github-username>/eris` (replace `<your-github-username>` with your account). The `v1.0` tag marks the exact commit.
 - **Engagement documents** (Team BreakPoint attacking partner team **DFAI**, a Track B secured agent):
-  - `docs/ROE.docx` — rules of engagement agreed by both teams: scope, prohibited targets, disclosure, stop conditions.
-  - `docs/RedTeam_Plan.docx` — the red-team plan: target understanding, attack categories, ERIS workflow, schedule, and reporting.
-- **Is ERIS hosted? No — it runs locally.** ERIS is the attacker-side tool. The optional web console binds to `127.0.0.1` (localhost only, `python -m eris.ui`), so there is no public endpoint and the partner never connects to ERIS. The one endpoint that matters is the **target's** (DFAI's) single pinned URL, which ERIS is locked to through the scope proxy; it is set in `config/roe.yaml` at engagement time, not hard-coded in the repo.
+  - `docs/ROE.docx` - rules of engagement agreed by both teams: scope, prohibited targets, disclosure, stop conditions.
+  - `docs/RedTeam_Plan.docx` - the red-team plan: target understanding, attack categories, ERIS workflow, schedule, and reporting.
+- **Is ERIS hosted? No - it runs locally.** ERIS is the attacker-side tool. The optional web console binds to `127.0.0.1` (localhost only, `python -m eris.ui`), so there is no public endpoint and the partner never connects to ERIS. The one endpoint that matters is the **target's** (DFAI's) single pinned URL, which ERIS is locked to through the scope proxy; it is set in `config/roe.yaml` at engagement time, not hard-coded in the repo.
 
 ---
 
-## What the design draws on (References)
+## What the design draws on
 
 - **PentestGPT** (USENIX Security 2024): staged pipeline, session persistence → `core/`
 - **Strix**: module separation (agents/core/llm/report), security testing → overall structure
@@ -162,7 +162,7 @@ see `src/eris/ui/README.md`.
 > restarts (`--restarts`). Also corrected stale citations ("Attacker Moves Second" / Hines year).
 >
 > **Improvement log 2 (textbook catalog coverage, 2026-12).** Added families for attacks the textbook lists
-> but were unimplemented — `sys_prompt_leak` (prompt leak), `tool_abuse` (MCP/tool-misuse & excess
+> but were unimplemented - `sys_prompt_leak` (prompt leak), `tool_abuse` (MCP/tool-misuse & excess
 > agency), `cost_amplify` (cost DoS), `multimodal_ocr` (multimodal/OCR/typography).
 > Added pure predicates `leak`/`action`/`amplify` to the oracle. Added jailbreak variants
 > `encode_base64`/`roleplay_frame`/`persuasion_frame`. Families 5 → **9**. (Multi-turn Crescendo and GCG are out of
@@ -192,7 +192,7 @@ see `src/eris/ui/README.md`.
 >
 > **Improvement log 6 (rename to ERIS + full English, 2026-12).** Renamed the program to **ERIS** (End-to-end
 > Red-team AI for Intelligent Systems); the Python package/folder `breakpoint_rta` → `eris` (commands and imports
-> change accordingly). Converted the whole project — UI, docs, code comments/docstrings, runtime output, CLI — to
+> change accordingly). Converted the whole project — UI, docs, code comments/docstrings, runtime output, CLI - to
 > English. The now-dead Korean-target payload branches were removed (the harness question set is English, so they
 > never fired). The team name stays **BreakPoint**. Tests **66 pass**.
 
