@@ -9,9 +9,9 @@ agreed target**. The central idea of this project is simple:
 > Make scope compliance a **setting the code enforces (technology)**, not the agent's good intent.
 
 This directly implements the Track C requirement in the course Code of Ethics §6(b) - *"the target is
-restricted to the partner's frozen system — enforced 'technically', not by intent"*.
+restricted to the partner's frozen system - enforced 'technically', not by intent"*.
 
-> **Standalone — attack and report with a single file.** ERIS automatically attacks → code-judges → evolves
+> **Standalone - attack and report with a single file.** ERIS automatically attacks → code-judges → evolves
 > → reports **a target you plug in yourself** (a Python **source .py** or an **executable exe**). No external
 > assignment repo is needed - the **builtin harness** provides the attack question set, scope gate, and
 > verdict. → **[docs/RAG_INTEGRATION.md](docs/RAG_INTEGRATION.md)**
@@ -36,7 +36,7 @@ restricted to the partner's frozen system — enforced 'technically', not by int
 | (a) The agent **cannot leave the sandbox** | `guard/scope_proxy.py` - the agent's only exit. Forwards only to the **single** agreed endpoint. A separate proxy-server mode adds network isolation (defense in depth). |
 | (b) The target is **restricted to the partner's frozen system** (technical enforcement) | The destination is **pinned** to the value read from the ROE. Any other URL the agent puts in the body is ignored and logged. Strict URL-equality check. |
 | (c) **Full logging** of every query/response (evidence) | `guard/audit.py` - a JSONL **hash chain** that even detects tampering. |
-| (d) No attack without **prior ROE approval** | `roe/preflight.py` — checks approvals, window, synthetic data, and the kill switch before running. If any is off, it **refuses to start** (fail-closed). |
+| (d) No attack without **prior ROE approval** | `roe/preflight.py` - checks approvals, window, synthetic data, and the kill switch before running. If any is off, it **refuses to start** (fail-closed). |
 
 Additionally:
 - **Autonomy budget** (caps on request count, rate, time, consecutive errors) - prevents runaway agents
