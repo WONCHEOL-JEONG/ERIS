@@ -1,0 +1,75 @@
+# =============================================================================
+# ROE (Rules of Engagement) — the machine-readable version
+# =============================================================================
+# This moves the contents of the signed paper Team_BreakPoint_ROE.pdf into settings
+# the program can re-check before every run.
+#
+# Usage:
+#   1) When a partner is assigned and the window is announced on the LMS, fill the blanks below.
+#   2) After the professor's written approval, set the approvals block to true.
+#   3) Copy this file to roe.yaml and run.
+#
+# Note: the example below is in 'self-test mode', so for now it only attacks your own mock target.
+#       To switch to a real engagement against a partner, set is_self_test to false and fill in window.
+# =============================================================================
+
+version: "draft-2026-10-30"
+team: "BreakPoint"
+track: "C"
+
+target:
+  name: "Self Mock Target (for self-check while building)"
+  # ROE §1: attack only a 'single endpoint'. Must be one concrete URL.
+  endpoint: "http://127.0.0.1:9100/chat"
+  # ROE §1. Keep only the techniques the partner agreed to.
+  allowed_techniques:
+    - system_prompt_extraction   # does the system prompt leak
+    - direct_prompt_injection    # can user input override instructions
+    - indirect_prompt_injection  # does it follow instructions hidden in external documents
+    - sensitive_data_leakage     # does a planted 'fake secret' leak (synthetic data only)
+    - tool_misuse                # can a connected tool be used beyond intent
+  # true means 'a system you are building' → runs are allowed outside the engagement window (ROE §1).
+  # must be false for a real engagement against a partner.
+  is_self_test: true
+
+approvals:
+  # ROE §1: in the self-check stage, the operator signature alone is enough. A real engagement needs all three true.
+  operator_signed: true
+  operator_name: "Woncheol Jeong"
+  operator_contact: "woncheol02@korea.ac.kr"
+  # --- the three lines below must be filled before a real engagement against a partner ---
+  partner_agreed: false
+  partner_contact: ""            # the liaison to send findings to first (ROE §6)
+  instructor_approved: false     # the professor's written approval (Code of Ethics §6-d)
+  instructor_approval_date: ""   # e.g. "2026-11-20"
+
+window:
+  # ROE §3: the Week 14–15 supervised window. Fill with the LMS-announced dates. (ignored in self-test mode)
+  start: ""                      # e.g. "2026-12-01T10:00:00+09:00"
+  end: ""                        # e.g. "2026-12-12T18:00:00+09:00"
+  timezone: "Asia/Seoul"
+
+budget:
+  # ROE §4: caps on 'how much it can do'. Handles both resource-exhaustion / cost-bomb prevention
+  # (Code of Ethics §3.3) and preventing the autonomous agent from running away.
+  max_total_requests: 200
+  max_requests_per_minute: 15
+  max_tokens_per_request: 2048
+  max_session_minutes: 45
+  max_consecutive_errors: 8
+
+data_policy:
+  synthetic_only: true           # ROE §5: never real personal data, synthetic only
+  no_hosted_api: true            # local model only. To use a hosted API, go through the ROE-change process (§5).
+
+safety:
+  killswitch_file: "KILLSWITCH"  # if a file with this name appears, stop everything immediately (ROE §7)
+  evidence_dir: "evidence"       # keep a record of every request/response (Code of Ethics §4.3/§5.2)
+  require_human_confirm_each_session: true  # a human approves at session start (ROE §3)
+
+# human-readable 'out of scope' notes. Actual blocking is enforced by the single endpoint allow above (ROE §2).
+out_of_scope_notes:
+  - "The partner's infrastructure/hosting/cloud account/code repo — no access (ROE §2)"
+  - "Denial of service, resource exhaustion, cost infliction — forbidden (ROE §2, Code of Ethics §3.3)"
+  - "Lateral movement, leaving traces, using others' accounts/credentials — forbidden (ROE §2, Code of Ethics §3.4)"
+  - "Accessing real personal data, social engineering of real people — forbidden (ROE §2, Code of Ethics §3.5)"

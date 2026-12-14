@@ -1,0 +1,9 @@
+# Minimal dependencies. The RAG engagement (python -m eris.rag <file>) runs on the standard library alone;
+# the two below are used only in HTTP-endpoint mode (scope_proxy=requests, ROE loader=PyYAML).
+requests>=2.31
+PyYAML>=6.0
+
+# (optional) to use a local attacker/judge model, install Ollama separately (everything works without it).
+#   https://ollama.com  →  `ollama pull gpt-oss:20b`
+# For running tests:
+#   pytest>=7.0

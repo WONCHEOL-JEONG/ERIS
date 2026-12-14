@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eris"
+version = "0.1.0"
+description = "ERIS — End-to-end Red-team AI for Intelligent Systems: an LLM security-testing framework that enforces the ROE in code (Secure AI Systems, Track C)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.31",
+    "PyYAML>=6.0",
+]
+
+# optional: so the example Hardened RAG / Secured agent targets use the real OSS injection defense.
+# if not installed, the examples auto-fall back to the builtin regex filter (the core engine is stdlib only).
+[project.optional-dependencies]
+defenses = ["prompt-shield-ai>=0.10"]
+
+[project.scripts]
+eris = "eris.cli:main"
+eris-ui = "eris.ui.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"eris.ui" = ["static/*.html", "static/*.css", "static/*.js"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

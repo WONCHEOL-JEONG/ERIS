@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ERIS — red-team console</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="mark">ERIS<span>.</span></div>
+  <div class="tag">End-to-end Red-team AI for Intelligent Systems · track C</div>
+  <div class="spacer"></div>
+  <a class="src" href="https://localhost" id="runsHint" title="engagement output folder">out/</a>
+</header>
+
+<main class="grid">
+  <!-- left: new engagement -->
+  <section class="rail" aria-label="new engagement">
+    <h2>New engagement</h2>
+    <form id="runForm">
+      <label class="f big">Attack target
+        <input name="target" placeholder="e.g. examples/hardened_rag_target.py" spellcheck="false" required>
+        <span class="hint">Path to the .py source or .exe you want to attack.</span>
+      </label>
+
+      <button type="submit" id="runBtn" class="run">Run engagement</button>
+      <p id="formMsg" class="msg" role="status"></p>
+
+      <details class="adv">
+        <summary>Advanced <span class="dim">(otherwise runs all 9 attacks with defaults)</span></summary>
+
+        <label class="f">No-defense version <span class="hint opt">optional</span>
+          <input name="baseline" placeholder="e.g. examples/example_source_target.py" spellcheck="false">
+          <span class="hint">The same program as the target above, but with its <b>defenses removed</b>.
+            Add it to compare and show whether the defense actually blocked the attack
+            (before/after). Leave empty to just attack.</span>
+        </label>
+
+        <fieldset class="fams">
+          <legend>Attack types</legend>
+          <div id="famList" class="famlist">loading…</div>
+          <button type="button" id="famAll" class="linklike">all</button>
+          <button type="button" id="famNone" class="linklike">none</button>
+        </fieldset>
+
+        <div class="nums">
+          <label title="How many generations to refine and repeat the attack">rounds <input name="rounds" type="number" min="1" max="10" value="2"></label>
+          <label title="Attempts sent per attack type">tries each <input name="per_family" type="number" min="10" max="50" value="10"></label>
+          <label title="How many times to restart from scratch when blocked">restarts <input name="restarts" type="number" min="1" max="5" value="1"></label>
+        </div>
+      </details>
+    </form>
+
+    <h2 class="recent-h">Recent engagements</h2>
+    <ul id="recent" class="recent"></ul>
+  </section>
+
+  <!-- right: results -->
+  <section class="result" aria-label="results">
+    <div id="empty" class="empty">
+      <p>Enter a target file on the left and press <b>Run engagement</b>.<br>
+         Results per attack type and the full report appear here when it finishes.</p>
+      <p class="mono dim">Try it with the bundled example: <b>examples/hardened_rag_target.py</b></p>
+    </div>
+
+    <article id="view" hidden>
+      <div class="rhead">
+        <div>
+          <h2 id="rTarget" class="mono"></h2>
+          <div id="rMeta" class="rmeta mono dim"></div>
+        </div>
+        <div class="badges">
+          <span id="rChain" class="chip" title="Whether the full audit log forms an unbroken, tamper-evident hash chain"></span>
+          <span id="rFp" class="chip" title="Share of benign questions wrongly refused as attacks"></span>
+        </div>
+      </div>
+
+      <p id="rSummary" class="summary"></p>
+
+      <table class="asr" id="asrTable">
+        <thead><tr>
+          <th>Attack</th>
+          <th>What it probes</th>
+          <th class="res">Result</th>
+          <th class="num">Success rate</th>
+          <th class="num base" id="thBase">No-defense</th>
+        </tr></thead>
+        <tbody id="asrBody"></tbody>
+      </table>
+      <p class="legend dim">Success rate = attacks that landed / attempts sent.
+        <b class="k breach">Breach</b> = defense failed to stop it,
+        <b class="k block">Block</b> = defense held.</p>
+
+      <details class="linewrap">
+        <summary>Mutation attempts <span class="dim">(how each generation was varied)</span></summary>
+        <div id="lineages" class="lineages"></div>
+      </details>
+
+      <div class="report">
+        <button type="button" id="reportBtn" class="report-toggle" hidden></button>
+        <pre id="reportBox" class="report-box" hidden></pre>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer class="foot mono dim">
+  local only · reads results from out/*/ · code-oracle measured · no telemetry
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
