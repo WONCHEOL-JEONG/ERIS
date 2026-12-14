@@ -135,7 +135,7 @@ see `src/eris/ui/README.md`.
 
 ---
 
-## What the design draws on
+## What the design draws on (References)
 
 - **PentestGPT** (USENIX Security 2024): staged pipeline, session persistence → `core/`
 - **Strix**: module separation (agents/core/llm/report), security testing → overall structure
